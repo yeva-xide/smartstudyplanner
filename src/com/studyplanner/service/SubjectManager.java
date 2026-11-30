@@ -62,7 +62,9 @@ public class SubjectManager {
 int coefficient, Difficulty difficulty) {
 
     Subject subject = findById(id);
-
+if (name == null || name.isBlank()) {
+    throw new IllegalArgumentException("Subject name cannot be empty.");
+}
     if (subject == null) {
         throw new IllegalArgumentException(
             "Subject with ID " + id + " not found."
