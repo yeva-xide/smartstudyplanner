@@ -4,24 +4,28 @@ import com.studyplanner.model.Difficulty;
 import com.studyplanner.model.Subject;
 import com.studyplanner.service.ExamManager;
 import com.studyplanner.service.SubjectManager;
+import com.studyplanner.service.TaskManager;
+
 import java.util.List;
 import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         String text;
         ExamManager examManager = new ExamManager();
-        SubjectManager manager = new SubjectManager(examManager);
+        TaskManager taskManager = new TaskManager();
+        SubjectManager subjectManager = new SubjectManager(examManager, taskManager);
         Subject s;
         List<Subject> results;
         int i;
 
-        manager.add(new Subject("Java", 3, Difficulty.HIGH));
-        manager.add(new Subject("Databases", 2, Difficulty.MEDIUM));
-        manager.add(new Subject("Algorithms", 3, Difficulty.HIGH));
+        subjectManager.add(new Subject("Java", 3, Difficulty.HIGH));
+        subjectManager.add(new Subject("Databases", 2, Difficulty.MEDIUM));
+        subjectManager.add(new Subject("Algorithms", 3, Difficulty.HIGH));
 
-        for (i = 0; i < manager.getAll().size(); i++) {
-            s = manager.getAll().get(i);
+        for (i = 0; i < subjectManager.getAll().size(); i++) {
+            s = subjectManager.getAll().get(i);
             System.out.println(s.getId() + " | " + s.getName());
         }
 
@@ -29,18 +33,18 @@ public class Main {
         text = scanner.nextLine();
 
         System.out.println("--- Search: '" + text + "' ---");
-        results = manager.searchByName(text);
+        results = subjectManager.searchByName(text);
 
         for (i = 0; i < results.size(); i++) {
             s = results.get(i);
             System.out.println(s.getId() + " | " + s.getName());
         }
-        try {
-    SubjectManager test = new SubjectManager(null);
-} catch (IllegalArgumentException e) {
-    System.out.println("OK, refusé : " + e.getMessage());
-}
 
+        try {
+            new SubjectManager(null, taskManager);
+        } catch (IllegalArgumentException e) {
+            System.out.println("OK, refusé : " + e.getMessage());
+        }
 
         scanner.close();
     }
