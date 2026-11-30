@@ -6,7 +6,6 @@ import com.studyplanner.service.ExamManager;
 import com.studyplanner.service.SubjectManager;
 import java.util.List;
 import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -36,7 +35,11 @@ public class Main {
             s = results.get(i);
             System.out.println(s.getId() + " | " + s.getName());
         }
-
+        try {
+    SubjectManager test = new SubjectManager(null);
+} catch (IllegalArgumentException e) {
+    System.out.println("OK, refusé : " + e.getMessage());
+}
 
 
         scanner.close();

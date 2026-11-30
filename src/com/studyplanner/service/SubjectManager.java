@@ -14,8 +14,11 @@ public class SubjectManager {
     private ExamManager examManager;
 
     public SubjectManager(ExamManager examManager) {
-        this.examManager = examManager;
+    if (examManager == null) {
+        throw new IllegalArgumentException("ExamManager cannot be null.");
     }
+    this.examManager = examManager;
+}
 
     public void add(Subject subject) {
         if (subject == null) {
@@ -80,18 +83,14 @@ int coefficient, Difficulty difficulty) {
 }
 
     public boolean remove(int id) {
-        Subject subject = findById(id);
-        if (subject == null) {
-            return false;
-        }
-        if (examManager.hasExamFor(subject)) {
-            throw new IllegalArgumentException("Cannot delete '" + subject.getName() + "': it has exams. Delete its exams first.");
-        }
-        if (examManager == null) {
-    throw new IllegalArgumentException(
-        "ExamManager cannot be null."
-    );
-}
-        return subjects.remove(subject);
+    Subject subject = findById(id);
+    if (subject == null) {
+        return false;
     }
+    if (examManager.hasExamFor(subject)) {
+        throw new IllegalArgumentException("Cannot delete '" + subject.getName()
+                + "': it has exams. Delete its exams first.");
+    }
+    return subjects.remove(subject);
+}
 }
