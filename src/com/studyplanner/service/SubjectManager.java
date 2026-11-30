@@ -55,13 +55,29 @@ public class SubjectManager {
         return null;
     }
 
-    public void update(int id, String name, int coefficient, Difficulty difficulty) {
-        Subject subject = findById(id);
-        if (subject == null) {
-            throw new IllegalArgumentException("Subject with ID " + id + " not found.");
-        }
-        subject.update(name, coefficient, difficulty);
+    public void update(int id, String name,
+int coefficient, Difficulty difficulty) {
+
+    Subject subject = findById(id);
+
+    if (subject == null) {
+        throw new IllegalArgumentException(
+            "Subject with ID " + id + " not found."
+        );
     }
+
+    for (Subject s : subjects) {
+        if (s.getId() != id &&
+            s.getName().equalsIgnoreCase(name.trim())) {
+
+            throw new IllegalArgumentException(
+                "Subject with name '" + name + "' already exists."
+            );
+        }
+    }
+
+    subject.update(name, coefficient, difficulty);
+}
 
     public boolean remove(int id) {
         Subject subject = findById(id);
@@ -71,6 +87,11 @@ public class SubjectManager {
         if (examManager.hasExamFor(subject)) {
             throw new IllegalArgumentException("Cannot delete '" + subject.getName() + "': it has exams. Delete its exams first.");
         }
+        if (examManager == null) {
+    throw new IllegalArgumentException(
+        "ExamManager cannot be null."
+    );
+}
         return subjects.remove(subject);
     }
 }
