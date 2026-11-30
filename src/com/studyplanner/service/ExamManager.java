@@ -12,7 +12,6 @@ public class ExamManager {
 
     private List<Exam> exams = new ArrayList<>();
 
-    
     public void add(Exam exam) {
         if (exam == null) {
             throw new IllegalArgumentException("Exam cannot be null.");
@@ -20,12 +19,10 @@ public class ExamManager {
         exams.add(exam);
     }
 
-    
     public List<Exam> getAll() {
         return Collections.unmodifiableList(exams);
     }
 
-    
     public Exam findById(int id) {
         for (Exam e : exams) {
             if (e.getId() == id) {
@@ -35,7 +32,6 @@ public class ExamManager {
         return null;
     }
 
-    
     public void update(int id, String name, LocalDateTime date, Subject subject) {
         Exam exam = findById(id);
         if (exam == null) {
@@ -43,7 +39,6 @@ public class ExamManager {
         }
         exam.update(name, date, subject);
     }
-
 
     public boolean remove(int id) {
         Exam exam = findById(id);
@@ -62,6 +57,13 @@ public class ExamManager {
         return false;
     }
 
+    public List<Exam> getAllSortedByDate() {
+        List<Exam> sorted = new ArrayList<>(exams);
+        sorted.sort(Comparator.comparing(Exam::getDate));
+        return sorted;
+    }
+
+    // Seulement les examens à venir, triés par date
     public List<Exam> getUpcoming() {
         List<Exam> results = new ArrayList<>();
         for (Exam e : exams) {
@@ -69,10 +71,7 @@ public class ExamManager {
                 results.add(e);
             }
         }
+        results.sort(Comparator.comparing(Exam::getDate));
         return results;
-    }
-
-    public void sortByDate() {
-        exams.sort(Comparator.comparing(Exam::getDate));
     }
 }
