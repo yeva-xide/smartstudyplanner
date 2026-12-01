@@ -63,7 +63,7 @@ public class ExamManager {
         return sorted;
     }
 
-    // Seulement les examens à venir, triés par date
+    
     public List<Exam> getUpcoming() {
         List<Exam> results = new ArrayList<>();
         for (Exam e : exams) {
