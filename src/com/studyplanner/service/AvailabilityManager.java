@@ -27,6 +27,18 @@ public class AvailabilityManager {
         return maxMinutesPerDay;
 
     }
+    public void add(Availability availability) {
+        if (availability == null) {
+            throw new IllegalArgumentException("Availability cannot be null.");
+        }
+        for (Availability a : availabilities) {
+            if (overlaps(a, availability)) {
+                throw new IllegalArgumentException("This slot overlaps an existing slot on "
+                        + a.getDay() + " (" + a.getStart() + " - " + a.getEnd() + ").");
+            }
+        }
+        availabilities.add(availability);
+    }
         public List<Availability> getAll() {
         return Collections.unmodifiableList(availabilities);
     }
