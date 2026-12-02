@@ -34,8 +34,8 @@ public class Task {
         if (deadline.isBefore(LocalDateTime.now())) {
             throw new IllegalArgumentException("Deadline cannot be in the past.");
         }
-        if (estimatedMinutes <= 0) {
-            throw new IllegalArgumentException("Estimated duration must be positive.");
+        if (estimatedMinutes <= 0 || estimatedMinutes > 6000)  {
+            throw new IllegalArgumentException("La durée estimée doit être comprise entre 1 et 6000 minutes (100 h).");
         }
         if (priority == null) {
             throw new IllegalArgumentException("Priority is required.");
