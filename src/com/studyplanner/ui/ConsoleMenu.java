@@ -23,6 +23,7 @@ import java.time.format.TextStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+import java.time.format.ResolverStyle;
 
 /**
  * Interface console de l'application : affiche les menus, lit les saisies
@@ -31,7 +32,8 @@ import java.util.Scanner;
  */
 public class ConsoleMenu {
 
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DATE_FORMAT =
+        DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
     private Scanner scanner = new Scanner(System.in);
@@ -45,9 +47,7 @@ public class ConsoleMenu {
 
     private boolean planningGenerated = false;
 
-    // =====================================================================
-    // Menu principal
-    // =====================================================================
+    
 
     public void run() {
         boolean running = true;
@@ -93,9 +93,7 @@ public class ConsoleMenu {
         scanner.close();
     }
 
-    // =====================================================================
-    // 1. Matières
-    // =====================================================================
+
 
     private void subjectMenu() {
         boolean back = false;
@@ -366,42 +364,80 @@ public class ConsoleMenu {
     }
 
     private void updateTask() {
-        printTasks(taskManager.getAll());
-        if (taskManager.getAll().isEmpty()) {
+    printTasks(taskManager.getAll());
+    if (taskManager.getAll().isEmpty()) {
+        return;
+    }
+    int id = readInt("ID de la tâche à modifier : ");
+    Task task = taskManager.findById(id);
+    if (task == null) {
+        System.out.println("Tâche introuvable.");
+        return;
+    }
+    
+    // Étape 2 : on part des valeurs actuelles de la tâche
+    String title = task.getTitle();
+    String description = task.getDescription();
+    Subject subject = task.getSubject();
+    LocalDateTime deadline = task.getDeadline();
+    int minutes = task.getEstimatedMinutes();
+    Priority priority = task.getPriority();
+
+    // Étape 3 : on demande ce qu'il faut modifier
+    System.out.println("Que voulez-vous modifier ?");
+    System.out.println("1. Titre");
+    System.out.println("2. Description");
+    System.out.println("3. Matière");
+    System.out.println("4. Date limite");
+    System.out.println("5. Durée");
+    System.out.println("6. Priorité");
+    int choice = readInt("Votre choix : ");
+
+    switch (choice) {
+        case 1:
+            title = readText("Nouveau titre : ");
+            break;
+        case 2:
+            description = readOptionalText("Nouvelle description (facultative) : ");
+            break;
+        case 3:
+    subject = selectSubject();
+    if (subject == null) {
+        return;
+    }
+    showNextExamInfo(subject);
+    break;
+        case 4:
+            deadline = readDateTime("Nouvelle date limite");
+            break;
+        case 5:
+            minutes = readInt("Nouvelle durée estimée (en minutes) : ");
+            break;
+        case 6:
+            priority = readPriority();
+            break;
+        default:
+            System.out.println("Choix invalide.");
             return;
-        }
-        int id = readInt("ID de la tâche à modifier : ");
-        if (taskManager.findById(id) == null) {
-            System.out.println("Tâche introuvable.");
-            return;
-        }
-        Subject subject = selectSubject();
-        if (subject == null) {
-            return;
-        }
-        showNextExamInfo(subject);
-        String title = readText("Nouveau titre : ");
-        String description = readOptionalText("Nouvelle description (facultative) : ");
-        LocalDateTime deadline = readDateTime("Nouvelle date limite");
-        int minutes = readInt("Nouvelle durée estimée (en minutes) : ");
-        Priority priority = readPriority();
-        taskManager.update(id, title, description, subject, deadline, minutes, priority);
-        System.out.println("Tâche modifiée.");
     }
 
-    private void removeTask() {
-        printTasks(taskManager.getAll());
-        if (taskManager.getAll().isEmpty()) {
-            return;
-        }
-        int id = readInt("ID de la tâche à supprimer : ");
-        if (taskManager.remove(id)) {
-            System.out.println("Tâche supprimée.");
-        } else {
-            System.out.println("Tâche introuvable.");
-        }
-    }
+    // Étape 4 : on enregistre (seule la variable choisie a changé)
+    taskManager.update(id, title, description, subject, deadline, minutes, priority);
+    System.out.println("Tâche modifiée.");
+}
 
+private void removeTask() {
+    printTasks(taskManager.getAll());
+    if (taskManager.getAll().isEmpty()) {
+        return;
+    }
+    int id = readInt("ID de la tâche à supprimer : ");
+    if (taskManager.remove(id)) {
+        System.out.println("Tâche supprimée.");
+    } else {
+        System.out.println("Tâche introuvable.");
+    }
+}
     private void filterTasks() {
         System.out.println("Filtrer par : 1. Matière  2. Priorité  3. État  4. Date limite avant...");
         int choice = readInt("Votre choix : ");
@@ -454,10 +490,7 @@ public class ConsoleMenu {
         }
     }
 
-    // =====================================================================
-    // 4. Disponibilités
-    // =====================================================================
-
+    
     private void availabilityMenu() {
         boolean back = false;
         while (!back) {
@@ -661,13 +694,14 @@ public class ConsoleMenu {
         }
     }
 
-    private void printScores() {
+    private void printScores() {    
         if (taskManager.getAll().isEmpty()) {
             System.out.println("Aucune tâche.");
             return;
         }
         for (Task t : taskManager.getAll()) {
-            System.out.printf("%d | %s | score %.2f | %s%n",
+            if (t.getStatus() == Status.TERMINEE) continue;
+                System.out.printf("%d | %s | score %.2f | %s%n",
                     t.getId(), t.getTitle(), planner.computeScore(t), t.getStatus());
         }
     }
