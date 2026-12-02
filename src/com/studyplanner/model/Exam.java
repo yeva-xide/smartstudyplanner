@@ -4,7 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
-
 public class Exam {
     private static int nextId = 1;
     private final int id;
@@ -21,21 +20,21 @@ public class Exam {
 
     private void validate(String name, LocalDateTime date, Subject subject) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Exam name cannot be empty.");
+            throw new IllegalArgumentException("Le nom de l'examen ne peut pas être vide.");
         }
         if (date == null) {
-            throw new IllegalArgumentException("Exam date and time are required.");
+            throw new IllegalArgumentException("La date et l'heure de l'examen sont obligatoires.");
         }
         if (subject == null) {
-            throw new IllegalArgumentException("An exam must have a subject.");
+            throw new IllegalArgumentException("Un examen doit avoir une matière.");
         }
         if (date.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("Exam date cannot be in the past.");
+            throw new IllegalArgumentException("La date de l'examen ne peut pas être dans le passé.");
         }
     }
 
     public void update(String name, LocalDateTime dateTime, Subject subject) {
-        validate(name, dateTime, subject); 
+        validate(name, dateTime, subject);
         this.name = name.trim();
         this.subject = subject;
         this.date = dateTime;

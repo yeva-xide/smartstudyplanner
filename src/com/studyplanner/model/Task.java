@@ -23,26 +23,27 @@ public class Task {
     private void validate(String title, Subject subject, LocalDateTime deadline,
                           int estimatedMinutes, Priority priority) {
         if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Task title cannot be empty.");
+            throw new IllegalArgumentException("Le titre de la tâche ne peut pas être vide.");
         }
         if (subject == null) {
-            throw new IllegalArgumentException("A task must have a subject.");
+            throw new IllegalArgumentException("Une tâche doit avoir une matière.");
         }
         if (deadline == null) {
-            throw new IllegalArgumentException("Deadline is required.");
+            throw new IllegalArgumentException("La date limite est obligatoire.");
         }
         if (deadline.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("Deadline cannot be in the past.");
+            throw new IllegalArgumentException("La date limite ne peut pas être dans le passé.");
         }
-        if (estimatedMinutes <= 0 || estimatedMinutes > 6000)  {
+        if (estimatedMinutes <= 0 || estimatedMinutes > 6000) {
             throw new IllegalArgumentException("La durée estimée doit être comprise entre 1 et 6000 minutes (100 h).");
         }
         if (priority == null) {
-            throw new IllegalArgumentException("Priority is required.");
+            throw new IllegalArgumentException("La priorité est obligatoire.");
         }
     }
 
-    public void update(String title, String description, Subject subject,LocalDateTime deadline, int estimatedMinutes, Priority priority) {
+    public void update(String title, String description, Subject subject, LocalDateTime deadline,
+                       int estimatedMinutes, Priority priority) {
         validate(title, subject, deadline, estimatedMinutes, priority);
         this.title = title.trim();
         this.description = (description == null) ? "" : description.trim();
@@ -56,17 +57,18 @@ public class Task {
 
     public void start() {
         if (status != Status.A_FAIRE) {
-            throw new IllegalStateException("Only a task 'to do' can be started.");
+            throw new IllegalStateException("Seule une tâche « à faire » peut être démarrée.");
         }
         status = Status.EN_COURS;
     }
 
     public void complete() {
         if (status == Status.TERMINEE) {
-            throw new IllegalStateException("This task is already completed.");
+            throw new IllegalStateException("Cette tâche est déjà terminée.");
         }
         status = Status.TERMINEE;
     }
+
     public int getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }

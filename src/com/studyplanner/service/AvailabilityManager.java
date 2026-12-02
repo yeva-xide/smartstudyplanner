@@ -3,9 +3,11 @@ package com.studyplanner.service;
 import com.studyplanner.model.Availability;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 public class AvailabilityManager {
 
@@ -18,28 +20,30 @@ public class AvailabilityManager {
 
     public void setMaxMinutesPerDay(int maxMinutesPerDay) {
         if (maxMinutesPerDay <= 0 || maxMinutesPerDay > 1440) {
-            throw new IllegalArgumentException("Max study time per day must be between 1 and 1440 minutes.");
+            throw new IllegalArgumentException("Le temps d'étude maximum par jour doit être compris entre 1 et 1440 minutes.");
         }
         this.maxMinutesPerDay = maxMinutesPerDay;
     }
 
     public int getMaxMinutesPerDay() {
         return maxMinutesPerDay;
-
     }
+
     public void add(Availability availability) {
         if (availability == null) {
-            throw new IllegalArgumentException("Availability cannot be null.");
+            throw new IllegalArgumentException("La disponibilité ne peut pas être vide.");
         }
         for (Availability a : availabilities) {
             if (overlaps(a, availability)) {
-                throw new IllegalArgumentException("This slot overlaps an existing slot on "
-                        + a.getDay() + " (" + a.getStart() + " - " + a.getEnd() + ").");
+                throw new IllegalArgumentException("Ce créneau chevauche un créneau existant le "
+                        + a.getDay().getDisplayName(TextStyle.FULL, Locale.FRENCH)
+                        + " (" + a.getStart() + " - " + a.getEnd() + ").");
             }
         }
         availabilities.add(availability);
     }
-        public List<Availability> getAll() {
+
+    public List<Availability> getAll() {
         return Collections.unmodifiableList(availabilities);
     }
 
@@ -70,10 +74,11 @@ public class AvailabilityManager {
         }
         return availabilities.remove(availability);
     }
-        public void update(int id, DayOfWeek day, LocalTime start, LocalTime end) {
+
+    public void update(int id, DayOfWeek day, LocalTime start, LocalTime end) {
         Availability availability = findById(id);
         if (availability == null) {
-            throw new IllegalArgumentException("Availability with ID " + id + " not found.");
+            throw new IllegalArgumentException("Disponibilité avec l'ID " + id + " introuvable.");
         }
 
         DayOfWeek oldDay = availability.getDay();
@@ -85,17 +90,20 @@ public class AvailabilityManager {
         for (Availability a : availabilities) {
             if (a != availability && overlaps(a, availability)) {
                 availability.update(oldDay, oldStart, oldEnd);
-                throw new IllegalArgumentException("This slot overlaps an existing slot on "
-                        + a.getDay() + " (" + a.getStart() + " - " + a.getEnd() + ").");
+                throw new IllegalArgumentException("Ce créneau chevauche un créneau existant le "
+                        + a.getDay().getDisplayName(TextStyle.FULL, Locale.FRENCH)
+                        + " (" + a.getStart() + " - " + a.getEnd() + ").");
             }
         }
     }
-        private boolean overlaps(Availability a, Availability b) {
+
+    private boolean overlaps(Availability a, Availability b) {
         return a.getDay() == b.getDay()
                 && a.getStart().isBefore(b.getEnd())
                 && b.getStart().isBefore(a.getEnd());
     }
-        public int getStudyMinutes(DayOfWeek day) {
+
+    public int getStudyMinutes(DayOfWeek day) {
         int total = 0;
         for (Availability a : getByDay(day)) {
             total += a.getDurationMinutes();

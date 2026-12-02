@@ -13,18 +13,19 @@ public class Availability {
     private LocalTime start;
     private LocalTime end;
 
-        private void validate(DayOfWeek day, LocalTime start, LocalTime end) {
+    private void validate(DayOfWeek day, LocalTime start, LocalTime end) {
         if (day == null) {
-            throw new IllegalArgumentException("Day is required.");
+            throw new IllegalArgumentException("Le jour est obligatoire.");
         }
         if (start == null || end == null) {
-            throw new IllegalArgumentException("Start and end times are required.");
+            throw new IllegalArgumentException("Les heures de début et de fin sont obligatoires.");
         }
         if (!start.isBefore(end)) {
-            throw new IllegalArgumentException("Start time must be before end time.");
+            throw new IllegalArgumentException("L'heure de début doit être avant l'heure de fin.");
         }
     }
-        public void update(DayOfWeek day, LocalTime start, LocalTime end) {
+
+    public void update(DayOfWeek day, LocalTime start, LocalTime end) {
         validate(day, start, end);
         this.day = day;
         this.start = start;
@@ -37,7 +38,7 @@ public class Availability {
         nextId++;
     }
 
-        public int getId() {
+    public int getId() {
         return id;
     }
 

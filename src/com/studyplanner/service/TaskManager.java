@@ -47,8 +47,7 @@ public class TaskManager {
     public void update(int id, String title, String description, Subject subject,LocalDateTime deadline, int estimatedMinutes, Priority priority) {
         Task task = findById(id);
         if (task == null) {
-            throw new IllegalArgumentException("Task with ID " + id + " not found.");
-        }
+            throw new IllegalArgumentException("Tâche avec l'ID " + id + " introuvable.");
         task.update(title, description, subject, deadline, estimatedMinutes, priority);
     }
 
@@ -65,7 +64,7 @@ public class TaskManager {
     public void startTask(int id) {
         Task task = findById(id);
         if (task == null) {
-            throw new IllegalArgumentException("Task with ID " + id + " not found.");
+            throw new IllegalArgumentException("Tâche avec l'ID " + id + " introuvable.");
         }
         task.start();
     }
@@ -73,7 +72,7 @@ public class TaskManager {
     public void completeTask(int id) {
         Task task = findById(id);
         if (task == null) {
-            throw new IllegalArgumentException("Task with ID " + id + " not found.");
+            throw new IllegalArgumentException("Tâche avec l'ID " + id + " introuvable.");
         }
         task.complete();
     }

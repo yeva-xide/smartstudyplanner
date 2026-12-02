@@ -14,10 +14,10 @@ public class SubjectManager {
 
     public SubjectManager(ExamManager examManager, TaskManager taskManager) {
         if (examManager == null) {
-            throw new IllegalArgumentException("ExamManager cannot be null.");
+            throw new IllegalArgumentException("Le gestionnaire d'examens est obligatoire.");
         }
         if (taskManager == null) {
-            throw new IllegalArgumentException("TaskManager cannot be null.");
+            throw new IllegalArgumentException("Le gestionnaire de tâches est obligatoire.");
         }
         this.examManager = examManager;
         this.taskManager = taskManager;
@@ -25,11 +25,11 @@ public class SubjectManager {
 
     public void add(Subject subject) {
         if (subject == null) {
-            throw new IllegalArgumentException("Subject cannot be null.");
+            throw new IllegalArgumentException("La matière ne peut pas être vide.");
         }
         for (Subject s : subjects) {
             if (s.getName().equalsIgnoreCase(subject.getName())) {
-                throw new IllegalArgumentException("Subject with name '" + subject.getName() + "' already exists.");
+                throw new IllegalArgumentException("Une matière nommée « " + subject.getName() + " » existe déjà.");
             }
         }
         subjects.add(subject);
@@ -64,14 +64,14 @@ public class SubjectManager {
     public void update(int id, String name, int coefficient, Difficulty difficulty) {
         Subject subject = findById(id);
         if (subject == null) {
-            throw new IllegalArgumentException("Subject with ID " + id + " not found.");
+            throw new IllegalArgumentException("Matière avec l'ID " + id + " introuvable.");
         }
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Subject name cannot be empty.");
+            throw new IllegalArgumentException("Le nom de la matière ne peut pas être vide.");
         }
         for (Subject s : subjects) {
             if (s.getId() != id && s.getName().equalsIgnoreCase(name.trim())) {
-                throw new IllegalArgumentException("Subject with name '" + name + "' already exists.");
+                throw new IllegalArgumentException("Une matière nommée « " + name + " » existe déjà.");
             }
         }
         subject.update(name, coefficient, difficulty);
@@ -83,12 +83,12 @@ public class SubjectManager {
             return false;
         }
         if (examManager.hasExamFor(subject)) {
-            throw new IllegalArgumentException("Cannot delete '" + subject.getName()
-                    + "': it has exams. Delete its exams first.");
+            throw new IllegalArgumentException("Impossible de supprimer « " + subject.getName()
+                    + " » : elle a des examens. Supprimez d'abord ses examens.");
         }
         if (taskManager.hasTaskFor(subject)) {
-            throw new IllegalArgumentException("Cannot delete '" + subject.getName()
-                    + "': it has tasks. Delete its tasks first.");
+            throw new IllegalArgumentException("Impossible de supprimer « " + subject.getName()
+                    + " » : elle a des tâches. Supprimez d'abord ses tâches.");
         }
         return subjects.remove(subject);
     }

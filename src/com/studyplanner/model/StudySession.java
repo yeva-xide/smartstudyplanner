@@ -14,18 +14,18 @@ public class StudySession {
     private LocalTime start;
     private LocalTime end;
 
-        private void validate(Task task, LocalDate date, LocalTime start, LocalTime end) {
+    private void validate(Task task, LocalDate date, LocalTime start, LocalTime end) {
         if (task == null) {
-            throw new IllegalArgumentException("A study session must have a task.");
+            throw new IllegalArgumentException("Une séance de révision doit avoir une tâche.");
         }
         if (date == null) {
-            throw new IllegalArgumentException("Session date is required.");
+            throw new IllegalArgumentException("La date de la séance est obligatoire.");
         }
         if (start == null || end == null) {
-            throw new IllegalArgumentException("Start and end times are required.");
+            throw new IllegalArgumentException("Les heures de début et de fin sont obligatoires.");
         }
         if (!start.isBefore(end)) {
-            throw new IllegalArgumentException("Start time must be before end time.");
+            throw new IllegalArgumentException("L'heure de début doit être avant l'heure de fin.");
         }
     }
 
@@ -43,7 +43,7 @@ public class StudySession {
         nextId++;
     }
 
-        public int getId() {
+    public int getId() {
         return id;
     }
 

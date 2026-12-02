@@ -16,24 +16,24 @@ public class Subject {
     }
 
     private void validate(String name, int coefficient, Difficulty difficulty) {
-    if (name == null || name.isBlank()) {
-        throw new IllegalArgumentException("Subject name cannot be empty.");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Le nom de la matière ne peut pas être vide.");
+        }
+        if (coefficient < 1 || coefficient > 5) {
+            throw new IllegalArgumentException("Le coefficient doit être compris entre 1 et 5.");
+        }
+        if (difficulty == null) {
+            throw new IllegalArgumentException("La difficulté est obligatoire.");
+        }
     }
-    if (coefficient < 1 || coefficient > 5) {
-        throw new IllegalArgumentException("Coefficient must be between 1 and 5.");
-    }
-    if (difficulty == null) {
-        throw new IllegalArgumentException("Difficulty is required.");
-    }
-}
-public void update(String name, int coefficient, Difficulty difficulty) {
-    validate(name, coefficient, difficulty);
 
-    this.name = name.trim();
-    this.coefficient = coefficient;
-    this.difficulty = difficulty;
-}
-    
+    public void update(String name, int coefficient, Difficulty difficulty) {
+        validate(name, coefficient, difficulty);
+        this.name = name.trim();
+        this.coefficient = coefficient;
+        this.difficulty = difficulty;
+    }
+
     public int getId() {
         return id;
     }

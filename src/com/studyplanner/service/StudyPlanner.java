@@ -28,7 +28,7 @@ public class StudyPlanner {
     public StudyPlanner(TaskManager taskManager, ExamManager examManager,
                         AvailabilityManager availabilityManager) {
         if (taskManager == null || examManager == null || availabilityManager == null) {
-            throw new IllegalArgumentException("All managers are required.");
+            throw new IllegalArgumentException("Tous les gestionnaires sont obligatoires.");
         }
         this.taskManager = taskManager;
         this.examManager = examManager;
