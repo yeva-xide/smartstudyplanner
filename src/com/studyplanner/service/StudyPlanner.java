@@ -98,14 +98,16 @@ public class StudyPlanner {
                     continue;
                 }
 
-                int slotLeft = (int) Duration.between(cursor, slot.getEnd()).toMinutes();
-                int length = Math.min(remaining[i], Math.min(budget, slotLeft));
-                LocalTime end = cursor.plusMinutes(length);
+                                Task task = tasksToPlan.get(i);
 
-                Task task = tasksToPlan.get(i);
-                if (LocalDateTime.of(date, end).isAfter(task.getDeadline())) {
+                int slotLeft = (int) Duration.between(cursor, slot.getEnd()).toMinutes();
+                int untilDeadline = (int) Duration.between(LocalDateTime.of(date, cursor), task.getDeadline()).toMinutes();
+                if (untilDeadline <= 0) {
                     continue;
                 }
+
+                int length = Math.min(Math.min(remaining[i], budget), Math.min(slotLeft, untilDeadline));
+                LocalTime end = cursor.plusMinutes(length);
 
                 sessions.add(new StudySession(task, date, cursor, end));
                 remaining[i] -= length;
