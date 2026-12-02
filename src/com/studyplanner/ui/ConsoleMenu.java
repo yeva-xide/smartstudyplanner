@@ -28,12 +28,13 @@ import java.time.format.ResolverStyle;
 /**
  * Interface console de l'application : affiche les menus, lit les saisies
  * de l'utilisateur et appelle les managers et le planificateur.
- * Aucune règle métier ici : les validations sont faites dans les classes du modèle et des services.
+ * Aucune règle métier ici : les validations sont faites dans les classes du
+ * modèle et des services.
  */
 public class ConsoleMenu {
 
-    private static final DateTimeFormatter DATE_FORMAT =
-        DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
     private Scanner scanner = new Scanner(System.in);
@@ -46,8 +47,6 @@ public class ConsoleMenu {
     private StudyPlanner planner = new StudyPlanner(taskManager, examManager, availabilityManager);
 
     private boolean planningGenerated = false;
-
-    
 
     public void run() {
         boolean running = true;
@@ -92,8 +91,6 @@ public class ConsoleMenu {
         System.out.println("Au revoir !");
         scanner.close();
     }
-
-
 
     private void subjectMenu() {
         boolean back = false;
@@ -239,24 +236,49 @@ public class ConsoleMenu {
     }
 
     private void updateExam() {
-        printExams(examManager.getAllSortedByDate());
-        if (examManager.getAll().isEmpty()) {
-            return;
-        }
-        int id = readInt("ID de l'examen à modifier : ");
-        if (examManager.findById(id) == null) {
-            System.out.println("Examen introuvable.");
-            return;
-        }
-        Subject subject = selectSubject();
-        if (subject == null) {
-            return;
-        }
-        String name = readText("Nouveau nom : ");
-        LocalDateTime date = readDateTime("Nouvelle date");
-        examManager.update(id, name, date, subject);
-        System.out.println("Examen modifié.");
+    printExams(examManager.getAllSortedByDate());
+    if (examManager.getAll().isEmpty()) {
+        return;
     }
+    int id = readInt("ID de l'examen à modifier : ");
+    Exam exam = examManager.findById(id);
+    if (exam == null) {
+        System.out.println("Examen introuvable.");
+        return;
+    }
+
+    // On part des valeurs actuelles de l'examen
+    String name = exam.getName();
+    LocalDateTime date = exam.getDate();
+    Subject subject = exam.getSubject();
+
+    System.out.println("Que voulez-vous modifier ?");
+    System.out.println("1. Nom");
+    System.out.println("2. Date");
+    System.out.println("3. Matière");
+    int choice = readInt("Votre choix : ");
+
+    switch (choice) {
+        case 1:
+            name = readText("Nouveau nom : ");
+            break;
+        case 2:
+            date = readDateTime("Nouvelle date");
+            break;
+        case 3:
+            subject = selectSubject();
+            if (subject == null) {
+                return;
+            }
+            break;
+        default:
+            System.out.println("Choix invalide.");
+            return;
+    }
+
+    examManager.update(id, name, date, subject);
+    System.out.println("Examen modifié.");
+}
 
     private void removeExam() {
         printExams(examManager.getAllSortedByDate());
@@ -364,80 +386,81 @@ public class ConsoleMenu {
     }
 
     private void updateTask() {
-    printTasks(taskManager.getAll());
-    if (taskManager.getAll().isEmpty()) {
-        return;
-    }
-    int id = readInt("ID de la tâche à modifier : ");
-    Task task = taskManager.findById(id);
-    if (task == null) {
-        System.out.println("Tâche introuvable.");
-        return;
-    }
-    
-    // Étape 2 : on part des valeurs actuelles de la tâche
-    String title = task.getTitle();
-    String description = task.getDescription();
-    Subject subject = task.getSubject();
-    LocalDateTime deadline = task.getDeadline();
-    int minutes = task.getEstimatedMinutes();
-    Priority priority = task.getPriority();
-
-    // Étape 3 : on demande ce qu'il faut modifier
-    System.out.println("Que voulez-vous modifier ?");
-    System.out.println("1. Titre");
-    System.out.println("2. Description");
-    System.out.println("3. Matière");
-    System.out.println("4. Date limite");
-    System.out.println("5. Durée");
-    System.out.println("6. Priorité");
-    int choice = readInt("Votre choix : ");
-
-    switch (choice) {
-        case 1:
-            title = readText("Nouveau titre : ");
-            break;
-        case 2:
-            description = readOptionalText("Nouvelle description (facultative) : ");
-            break;
-        case 3:
-    subject = selectSubject();
-    if (subject == null) {
-        return;
-    }
-    showNextExamInfo(subject);
-    break;
-        case 4:
-            deadline = readDateTime("Nouvelle date limite");
-            break;
-        case 5:
-            minutes = readInt("Nouvelle durée estimée (en minutes) : ");
-            break;
-        case 6:
-            priority = readPriority();
-            break;
-        default:
-            System.out.println("Choix invalide.");
+        printTasks(taskManager.getAll());
+        if (taskManager.getAll().isEmpty()) {
             return;
+        }
+        int id = readInt("ID de la tâche à modifier : ");
+        Task task = taskManager.findById(id);
+        if (task == null) {
+            System.out.println("Tâche introuvable.");
+            return;
+        }
+
+        // Étape 2 : on part des valeurs actuelles de la tâche
+        String title = task.getTitle();
+        String description = task.getDescription();
+        Subject subject = task.getSubject();
+        LocalDateTime deadline = task.getDeadline();
+        int minutes = task.getEstimatedMinutes();
+        Priority priority = task.getPriority();
+
+        // Étape 3 : on demande ce qu'il faut modifier
+        System.out.println("Que voulez-vous modifier ?");
+        System.out.println("1. Titre");
+        System.out.println("2. Description");
+        System.out.println("3. Matière");
+        System.out.println("4. Date limite");
+        System.out.println("5. Durée");
+        System.out.println("6. Priorité");
+        int choice = readInt("Votre choix : ");
+
+        switch (choice) {
+            case 1:
+                title = readText("Nouveau titre : ");
+                break;
+            case 2:
+                description = readOptionalText("Nouvelle description (facultative) : ");
+                break;
+            case 3:
+                subject = selectSubject();
+                if (subject == null) {
+                    return;
+                }
+                showNextExamInfo(subject);
+                break;
+            case 4:
+                deadline = readDateTime("Nouvelle date limite");
+                break;
+            case 5:
+                minutes = readInt("Nouvelle durée estimée (en minutes) : ");
+                break;
+            case 6:
+                priority = readPriority();
+                break;
+            default:
+                System.out.println("Choix invalide.");
+                return;
+        }
+
+        // Étape 4 : on enregistre (seule la variable choisie a changé)
+        taskManager.update(id, title, description, subject, deadline, minutes, priority);
+        System.out.println("Tâche modifiée.");
     }
 
-    // Étape 4 : on enregistre (seule la variable choisie a changé)
-    taskManager.update(id, title, description, subject, deadline, minutes, priority);
-    System.out.println("Tâche modifiée.");
-}
+    private void removeTask() {
+        printTasks(taskManager.getAll());
+        if (taskManager.getAll().isEmpty()) {
+            return;
+        }
+        int id = readInt("ID de la tâche à supprimer : ");
+        if (taskManager.remove(id)) {
+            System.out.println("Tâche supprimée.");
+        } else {
+            System.out.println("Tâche introuvable.");
+        }
+    }
 
-private void removeTask() {
-    printTasks(taskManager.getAll());
-    if (taskManager.getAll().isEmpty()) {
-        return;
-    }
-    int id = readInt("ID de la tâche à supprimer : ");
-    if (taskManager.remove(id)) {
-        System.out.println("Tâche supprimée.");
-    } else {
-        System.out.println("Tâche introuvable.");
-    }
-}
     private void filterTasks() {
         System.out.println("Filtrer par : 1. Matière  2. Priorité  3. État  4. Date limite avant...");
         int choice = readInt("Votre choix : ");
@@ -490,7 +513,6 @@ private void removeTask() {
         }
     }
 
-    
     private void availabilityMenu() {
         boolean back = false;
         while (!back) {
@@ -659,6 +681,7 @@ private void removeTask() {
             System.out.println("Générez d'abord le planning (option 1).");
             return false;
         }
+        planner.generate();
         return true;
     }
 
@@ -694,20 +717,22 @@ private void removeTask() {
         }
     }
 
-    private void printScores() {    
+    private void printScores() {
         if (taskManager.getAll().isEmpty()) {
             System.out.println("Aucune tâche.");
             return;
         }
         for (Task t : taskManager.getAll()) {
-            if (t.getStatus() == Status.TERMINEE) continue;
-                System.out.printf("%d | %s | score %.2f | %s%n",
+            if (t.getStatus() == Status.TERMINEE)
+                continue;
+            System.out.printf("%d | %s | score %.2f | %s%n",
                     t.getId(), t.getTitle(), planner.computeScore(t), t.getStatus());
         }
     }
 
     // =====================================================================
-    // Données d'exemple (exemple de l'énoncé, avec des dates à partir d'aujourd'hui)
+    // Données d'exemple (exemple de l'énoncé, avec des dates à partir
+    // d'aujourd'hui)
     // =====================================================================
 
     private void loadSampleData() {
@@ -838,7 +863,8 @@ private void removeTask() {
 
     private DayOfWeek readDayOfWeek() {
         while (true) {
-            int choice = readInt("Jour (1. Lundi  2. Mardi  3. Mercredi  4. Jeudi  5. Vendredi  6. Samedi  7. Dimanche) : ");
+            int choice = readInt(
+                    "Jour (1. Lundi  2. Mardi  3. Mercredi  4. Jeudi  5. Vendredi  6. Samedi  7. Dimanche) : ");
             if (choice >= 1 && choice <= 7) {
                 return DayOfWeek.of(choice);
             }
@@ -846,7 +872,10 @@ private void removeTask() {
         }
     }
 
-    /** Affiche les matières et demande d'en choisir une par son ID. Renvoie null s'il n'y en a aucune. */
+    /**
+     * Affiche les matières et demande d'en choisir une par son ID. Renvoie null
+     * s'il n'y en a aucune.
+     */
     private Subject selectSubject() {
         if (subjectManager.getAll().isEmpty()) {
             System.out.println("Aucune matière : ajoutez d'abord une matière.");
@@ -885,4 +914,3 @@ private void removeTask() {
         return name.substring(0, 1).toUpperCase() + name.substring(1);
     }
 }
-
