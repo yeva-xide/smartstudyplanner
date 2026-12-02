@@ -31,9 +31,7 @@ public class Task {
         if (deadline == null) {
             throw new IllegalArgumentException("La date limite est obligatoire.");
         }
-        if (deadline.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("La date limite ne peut pas être dans le passé.");
-        }
+        
         if (estimatedMinutes <= 0 || estimatedMinutes > 6000) {
             throw new IllegalArgumentException("La durée estimée doit être comprise entre 1 et 6000 minutes (100 h).");
         }
@@ -43,15 +41,20 @@ public class Task {
     }
 
     public void update(String title, String description, Subject subject, LocalDateTime deadline,
-                       int estimatedMinutes, Priority priority) {
-        validate(title, subject, deadline, estimatedMinutes, priority);
-        this.title = title.trim();
-        this.description = (description == null) ? "" : description.trim();
-        this.subject = subject;
-        this.deadline = deadline;
-        this.estimatedMinutes = estimatedMinutes;
-        this.priority = priority;
+                   int estimatedMinutes, Priority priority) {
+    validate(title, subject, deadline, estimatedMinutes, priority);
+    if (this.deadline == null || !deadline.equals(this.deadline)) {
+        if (deadline.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("La date limite ne peut pas être dans le passé.");
+        }
     }
+    this.title = title.trim();
+    this.description = (description == null) ? "" : description.trim();
+    this.subject = subject;
+    this.deadline = deadline;
+    this.estimatedMinutes = estimatedMinutes;
+    this.priority = priority;
+}
 
     // ---------- Changement de statut ----------
 

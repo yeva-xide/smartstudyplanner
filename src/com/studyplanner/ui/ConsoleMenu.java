@@ -299,11 +299,20 @@ public class ConsoleMenu {
             return;
         }
         for (Exam e : exams) {
-            System.out.println(e.getId() + " | " + e.getName()
-                    + " | " + e.getSubject().getName()
-                    + " | " + formatDateTime(e.getDate())
-                    + " | J-" + e.daysRemaining());
-        }
+    long days = e.daysRemaining();
+    String countdown;
+    if (days > 0) {
+        countdown = "J-" + days;
+    } else if (days == 0) {
+        countdown = "aujourd'hui";
+    } else {
+        countdown = "passé";
+    }
+    System.out.println(e.getId() + " | " + e.getName()
+            + " | " + e.getSubject().getName()
+            + " | " + formatDateTime(e.getDate())
+            + " | " + countdown);
+}
     }
 
     // =====================================================================

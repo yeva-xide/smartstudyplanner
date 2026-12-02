@@ -43,7 +43,7 @@ public class ExamManager {
     public void update(int id, String name, LocalDateTime date, Subject subject) {
         Exam exam = findById(id);
         if (exam == null) {
-            throw new IllegalArgumentException("Exam with ID " + id + " not found.");
+            throw new IllegalArgumentException("Examen avec l'ID " + id + " introuvable.");
         }
         exam.update(name, date, subject);
     }

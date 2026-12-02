@@ -48,6 +48,7 @@ public class TaskManager {
         Task task = findById(id);
         if (task == null) {
             throw new IllegalArgumentException("Tâche avec l'ID " + id + " introuvable.");
+        }
         task.update(title, description, subject, deadline, estimatedMinutes, priority);
     }
 

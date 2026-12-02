@@ -28,17 +28,19 @@ public class Exam {
         if (subject == null) {
             throw new IllegalArgumentException("Un examen doit avoir une matière.");
         }
-        if (date.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("La date de l'examen ne peut pas être dans le passé.");
-        }
     }
 
     public void update(String name, LocalDateTime dateTime, Subject subject) {
-        validate(name, dateTime, subject);
-        this.name = name.trim();
-        this.subject = subject;
-        this.date = dateTime;
+    validate(name, dateTime, subject);
+    if (this.date == null || !dateTime.equals(this.date)) {
+        if (dateTime.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("La date de l'examen ne peut pas être dans le passé.");
+        }
     }
+    this.name = name.trim();
+    this.subject = subject;
+    this.date = dateTime;
+}
 
     public int getId() {
         return id;
