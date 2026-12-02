@@ -16,11 +16,18 @@ public class TaskManager {
     // ---------- Ajouter / consulter ----------
 
     public void add(Task task) {
-        if (task == null) {
-            throw new IllegalArgumentException("Task cannot be null.");
-        }
-        tasks.add(task);
+    if (task == null) {
+        throw new IllegalArgumentException("La tâche ne peut pas être vide.");
     }
+    for (Task t : tasks) {
+        if (t.getSubject() == task.getSubject() && t.getDeadline().equals(task.getDeadline())
+                && t.getTitle().equalsIgnoreCase(task.getTitle())) {
+            throw new IllegalArgumentException("Une tâche « " + task.getTitle()
+                    + " » existe déjà pour cette matière.");
+        }
+    }
+    tasks.add(task);
+}
 
     public List<Task> getAll() {
         return Collections.unmodifiableList(tasks);

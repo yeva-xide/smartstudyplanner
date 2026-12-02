@@ -13,11 +13,19 @@ public class ExamManager {
     private List<Exam> exams = new ArrayList<>();
 
     public void add(Exam exam) {
-        if (exam == null) {
-            throw new IllegalArgumentException("Exam cannot be null.");
-        }
-        exams.add(exam);
+    if (exam == null) {
+        throw new IllegalArgumentException("L'examen ne peut pas être vide.");
     }
+    for (Exam e : exams) {
+        if (e.getSubject() == exam.getSubject()
+                && e.getDate().equals(exam.getDate())) {
+            throw new IllegalArgumentException("Un examen de "
+                    + exam.getSubject().getName()
+                    + " existe déjà à cette date.");
+        }
+    }
+    exams.add(exam);
+}
 
     public List<Exam> getAll() {
         return Collections.unmodifiableList(exams);
